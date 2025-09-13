@@ -1,4 +1,4 @@
-package com.example.demo.model;
+ package com.example.demo.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -24,12 +24,22 @@ public class BudgetRequest {
 
     private LocalDateTime requestedAt = LocalDateTime.now();
 
+    // New field for tracking who requested the budget
+    private String requestedBy;
+
     // Constructors
     public BudgetRequest() {}
 
     public BudgetRequest(double amount, Vendor vendor) {
         this.amount = amount;
         this.vendor = vendor;
+        this.status = BudgetStatus.PENDING;
+    }
+
+    public BudgetRequest(double amount, Vendor vendor, String requestedBy) {
+        this.amount = amount;
+        this.vendor = vendor;
+        this.requestedBy = requestedBy;
         this.status = BudgetStatus.PENDING;
     }
 
@@ -64,5 +74,14 @@ public class BudgetRequest {
 
     public void setVendor(Vendor vendor) {
         this.vendor = vendor;
+    }
+
+    // New getter/setter for requestedBy
+    public String getRequestedBy() {
+        return requestedBy;
+    }
+
+    public void setRequestedBy(String requestedBy) {
+        this.requestedBy = requestedBy;
     }
 }
